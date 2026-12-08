@@ -1,6 +1,44 @@
 # Auto-ASPECTS NCCT
 
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.1%2B-ee4c2c?logo=pytorch&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-1.3%2B-F7931E?logo=scikit-learn&logoColor=white)
+![Domain](https://img.shields.io/badge/Medical%20AI-Stroke%20NCCT-009688)
+
 Sistem **Auto-ASPECTS** (*Alberta Stroke Program Early CT Score*) objektif berbasis **Non-Contrast CT (NCCT)** dan **Age-Specific CT Atlas (`ASPECTS-281`)** untuk membantu mengurangi subjektivitas penilaian visual dokter pada pasien stroke iskemik hiperakut.
+
+---
+
+## Mengapa Proyek Ini Penting?
+Di IGD, **NCCT (CT scan tanpa kontras)** adalah pemeriksaan pertama pasien stroke karena cepat dan tersedia luas. Namun, tanda awal stroke pada NCCT sangat samar sehingga penilaian skor **ASPECTS (0–10)** antar dokter sering berbeda (*inter-rater variability* tinggi).
+
+**Inovasi kami:** Melatih Machine Learning pada **NCCT biasa** menggunakan *ground truth* objektif dari **CT Perfusion (CTP)** (dataset CPAISD), lalu memetakannya ke **10 regio anatomi standar MCA** (`C, L, IC, I, M1–M6`) sesuai kelompok usia pasien.
+
+```mermaid
+flowchart LR
+    A["NCCT DICOM / .npz"] --> B["Windowing 0-80 HU & Skull Stripping"]
+    B --> C["Koreksi Kemiringan Kepala"]
+    C --> D["Seleksi Otomatis Slice BGL & SGL"]
+    D --> E["Registrasi Deformable Atlas ASPECTS-281"]
+    E --> F["Radiomics Asimetri Kiri-Kanan ML"]
+    E --> G["2D Multi-Window U-Net (FP16)"]
+    F --> H["Skor Auto-ASPECTS (0-10) & Triage >= 6"]
+    G --> H
+```
+
+---
+
+## Preview Hasil Sistem
+
+| Tahap Preprocessing & Skull Stripping | Pemetaan 10 Regio ASPECTS (BGL) |
+| :---: | :---: |
+| ![Skull Stripping](preview_skull_strip.png) | ![ASPECTS BGL](preview_aspects_bgl.png) |
+
+| Evaluasi Model Radiomics ML (ROC & Feature Importance) |
+| :---: |
+| ![Radiomics Diagnostics](processed_aspects/ml_plots/radiomics_diagnostics_core.png) |
+
+---
 
 ## Fitur Utama
 1. **Preprocessing & Skull Stripping** (`aspects_preprocessing.py`): CT Brain Windowing (`0–80 HU`), pembuangan tengkorak berbasis *Euclidean Distance Transform*, dan koreksi kemiringan kepala (*Midline Symmetry Alignment*).
@@ -12,16 +50,26 @@ Sistem **Auto-ASPECTS** (*Alberta Stroke Program Early CT Score*) objektif berba
    - `auto_aspects_app.py`: Viewer 3-panel BGL/SGL + skor Auto-ASPECTS untuk dataset CPAISD terproses.
    - `cpaisd_viewer.py`: Viewer slice-by-slice NCCT & mask CPAISD.
 
+---
+
+## Ringkasan Performa (Test Set CPAISD)
+* **Core ASPECTS (`core_slab_frac >= 0.10`)**: `Random Forest` mencapai Test ROC-AUC **0.689**, `RBF SVM` mencapai Test F1 **0.222** (MAE **0.95** poin), dan `MLP` mencapai MAE **0.65** poin ASPECTS.
+* **Total Ischemia (`lesion_slab_frac >= 0.15`)**: `Random Forest` mencapai Test ROC-AUC **0.743** / F1 **0.593**, dan `RBF SVM` mencapai Quadratic Cohen's Kappa **0.432**.
+
+---
+
 ## Dataset
 Dataset mentah tidak disertakan di repositori ini karena ukurannya besar (~5.6 GB). Unduh dataset **CPAISD** dari Kaggle:
 * Link: [CPAISD - Acute Ischemic Stroke Dataset (Kaggle)](https://www.kaggle.com/datasets/orvile/cpaisd-acute-ischemic-stroke-dataset?resource=download)
 * Setelah diunduh, ekstrak ke folder `Dataset/dataset/` sehingga berisi `summary.csv`, `metadata.json`, `train/`, `val/`, dan `test/`.
 
+---
+
 ## Instalasi & Persiapan Lingkungan
 
 1. **Clone repositori**
    ```bash
-   git clone https://github.com/AlfaRezZ05/auto-aspects-ncct.git
+   git clone https://github.com/<USERNAME_GITHUB_ANDA>/auto-aspects-ncct.git
    cd auto-aspects-ncct
    ```
 
@@ -45,6 +93,8 @@ Dataset mentah tidak disertakan di repositori ini karena ukurannya besar (~5.6 G
 >   * Training 2D U-Net 35 epoch (`train_unet_aspects.py`): **~2–5 menit** di GPU RTX 3050 (FP16, VRAM <1.5 GB); jauh lebih lama jika hanya menggunakan CPU.
 >   * Analisis 1 pasien DICOM di GUI (`doctor_auto_aspects_gui.py`): **~10–25 detik** untuk full volume, atau **<3 detik** untuk 1 slice tunggal.
 
+---
+
 ## Cara Menjalankan
 ```bash
 # 1. Jalankan GUI Klinis untuk Dokter (input DICOM langsung)
@@ -59,3 +109,5 @@ python3 train_unet_aspects.py --target core --epochs 35 --batch-size 8
 # 4. Jalankan aplikasi GUI Auto-ASPECTS (dataset cache CPAISD)
 python3 auto_aspects_app.py
 ```
+
+Untuk penjelasan lengkap metodologi dan hasil eksperimen, lihat [RANGKUMAN_LAPORAN_PROJECT_ML.md](RANGKUMAN_LAPORAN_PROJECT_ML.md).
