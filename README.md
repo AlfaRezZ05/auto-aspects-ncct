@@ -16,7 +16,7 @@ Sistem **Auto-ASPECTS** (*Alberta Stroke Program Early CT Score*) objektif berba
 
 1. **Clone repositori**
    ```bash
-   git clone https://github.com/<USERNAME_GITHUB_ANDA>/auto-aspects-ncct.git
+   git clone https://github.com/AlfaRezZ05/auto-aspects-ncct.git
    cd auto-aspects-ncct
    ```
 
