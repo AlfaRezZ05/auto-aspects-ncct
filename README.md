@@ -19,5 +19,3 @@ python3 train_unet_aspects.py --target core --epochs 35 --batch-size 8
 # 2. Jalankan aplikasi GUI Auto-ASPECTS
 python3 auto_aspects_app.py
 ```
-
-Untuk penjelasan lengkap metodologi dan hasil eksperimen, lihat [RANGKUMAN_LAPORAN_PROJECT_ML.md](RANGKUMAN_LAPORAN_PROJECT_ML.md).
