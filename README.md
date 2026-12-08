@@ -12,6 +12,11 @@ Sistem **Auto-ASPECTS** (*Alberta Stroke Program Early CT Score*) objektif berba
    - `auto_aspects_app.py`: Viewer 3-panel BGL/SGL + skor Auto-ASPECTS untuk dataset CPAISD terproses.
    - `cpaisd_viewer.py`: Viewer slice-by-slice NCCT & mask CPAISD.
 
+## Dataset
+Dataset mentah tidak disertakan di repositori ini karena ukurannya besar (~5.6 GB). Unduh dataset **CPAISD** dari Kaggle:
+* Link: [CPAISD - Acute Ischemic Stroke Dataset (Kaggle)](https://www.kaggle.com/datasets/orvile/cpaisd-acute-ischemic-stroke-dataset?resource=download)
+* Setelah diunduh, ekstrak ke folder `Dataset/dataset/` sehingga berisi `summary.csv`, `metadata.json`, `train/`, `val/`, dan `test/`.
+
 ## Instalasi & Persiapan Lingkungan
 
 1. **Clone repositori**
