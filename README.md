@@ -8,15 +8,19 @@ Sistem **Auto-ASPECTS** (*Alberta Stroke Program Early CT Score*) objektif berba
 3. **Radiomics Hemispheric Asymmetry ML** (`train_radiomics_ml.py`): Ekstraksi fitur HU & tekstur serta asimetri Kiri-Kanan dengan 5-Fold *Patient GroupKFold CV* (Logistic Regression, RBF SVM, Random Forest, HistGradientBoosting, MLP).
 4. **Deep Learning 2D Multi-Window U-Net** (`train_unet_aspects.py`): Segmentasi lesi stroke 4-channel 2.5D dengan *Mixed Precision (FP16)* (dioptimalkan untuk GPU 4GB VRAM).
 5. **Aplikasi GUI Interaktif**:
-   - `auto_aspects_app.py`: Viewer 3-panel BGL/SGL + skor Auto-ASPECTS per pasien.
+   - `doctor_auto_aspects_gui.py`: **GUI Klinis untuk Dokter** — input langsung folder studi DICOM atau 1 file `.dcm`, otomatis *skull-strip*, pilih BGL/SGL, petakan 10 regio, dan hitung skor Auto-ASPECTS + tabel Explainable AI.
+   - `auto_aspects_app.py`: Viewer 3-panel BGL/SGL + skor Auto-ASPECTS untuk dataset CPAISD terproses.
    - `cpaisd_viewer.py`: Viewer slice-by-slice NCCT & mask CPAISD.
 
 ## Cara Menjalankan
 ```bash
-# 1. Jalankan training 2D U-Net (opsional, butuh GPU CUDA)
+# 1. Jalankan GUI Klinis untuk Dokter (input DICOM langsung)
+python3 doctor_auto_aspects_gui.py
+
+# 2. Jalankan training 2D U-Net (opsional, butuh GPU CUDA)
 python3 train_unet_aspects.py --target core --epochs 35 --batch-size 8
 
-# 2. Jalankan aplikasi GUI Auto-ASPECTS
+# 3. Jalankan aplikasi GUI Auto-ASPECTS (dataset cache)
 python3 auto_aspects_app.py
 ```
 
