@@ -1,0 +1,15 @@
+# Dataset mentah & hasil ekstraksi berukuran besar (jangan di-upload ke GitHub)
+Dataset/
+labelled/
+processed_aspects/cache/
+processed_aspects/patients/
+processed_aspects/models/*.pkl
+processed_aspects/models/*.pt
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store

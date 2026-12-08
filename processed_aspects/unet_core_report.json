@@ -1,0 +1,17 @@
+{
+  "model": "UNet2D (4-ch Multi-Window 2.5D, FP16)",
+  "target": "core",
+  "epochs": 35,
+  "val": {
+    "mean_lesion_dice": 0.0,
+    "hemisphere_aspects_mae": 0.45,
+    "hemisphere_within_1pt": 0.9,
+    "triage_aspects_ge6_acc": 0.95
+  },
+  "test": {
+    "mean_lesion_dice": 0.0,
+    "hemisphere_aspects_mae": 0.45,
+    "hemisphere_within_1pt": 0.85,
+    "triage_aspects_ge6_acc": 1.0
+  }
+}
