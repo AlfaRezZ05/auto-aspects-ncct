@@ -31,6 +31,15 @@ Sistem **Auto-ASPECTS** (*Alberta Stroke Program Early CT Score*) objektif berba
    ```
    *(Jika menggunakan GPU NVIDIA untuk `train_unet_aspects.py`, pastikan PyTorch terpasang dengan dukungan CUDA sesuai versi driver Anda.)*
 
+> **Peringatan Ukuran Library & Kebutuhan Sistem:**
+> * Total unduhan dependensi berkisar **~2.5–3.5 GB** (paling besar adalah `torch` + library CUDA jika menggunakan GPU; versi CPU jauh lebih kecil ~200 MB).
+> * Pastikan tersedia ruang disk minimal **5 GB** untuk environment Python (belum termasuk dataset mentah CPAISD ~5.6 GB jika diunduh terpisah).
+> * **Estimasi Waktu Proses** (diuji pada Intel i5-11400H, RAM 16GB, RTX 3050 4GB):
+>   * Preprocessing & Registrasi Atlas 112 pasien (`build_aspects_dataset.py`): **~8 menit** (8 worker paralel).
+>   * Training Radiomics ML (`train_radiomics_ml.py`): **~1–2 menit** (CPU).
+>   * Training 2D U-Net 35 epoch (`train_unet_aspects.py`): **~2–5 menit** di GPU RTX 3050 (FP16, VRAM <1.5 GB); jauh lebih lama jika hanya menggunakan CPU.
+>   * Analisis 1 pasien DICOM di GUI (`doctor_auto_aspects_gui.py`): **~10–25 detik** untuk full volume, atau **<3 detik** untuk 1 slice tunggal.
+
 ## Cara Menjalankan
 ```bash
 # 1. Jalankan GUI Klinis untuk Dokter (input DICOM langsung)
