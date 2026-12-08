@@ -12,14 +12,36 @@ Sistem **Auto-ASPECTS** (*Alberta Stroke Program Early CT Score*) objektif berba
    - `auto_aspects_app.py`: Viewer 3-panel BGL/SGL + skor Auto-ASPECTS untuk dataset CPAISD terproses.
    - `cpaisd_viewer.py`: Viewer slice-by-slice NCCT & mask CPAISD.
 
+## Instalasi & Persiapan Lingkungan
+
+1. **Clone repositori**
+   ```bash
+   git clone https://github.com/<USERNAME_GITHUB_ANDA>/auto-aspects-ncct.git
+   cd auto-aspects-ncct
+   ```
+
+2. **Buat virtual environment & install dependencies**
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate        # Linux/macOS
+   # .venv\Scripts\activate         # Windows
+
+   pip install --upgrade pip
+   pip install -r requirements.txt
+   ```
+   *(Jika menggunakan GPU NVIDIA untuk `train_unet_aspects.py`, pastikan PyTorch terpasang dengan dukungan CUDA sesuai versi driver Anda.)*
+
 ## Cara Menjalankan
 ```bash
 # 1. Jalankan GUI Klinis untuk Dokter (input DICOM langsung)
 python3 doctor_auto_aspects_gui.py
 
-# 2. Jalankan training 2D U-Net (opsional, butuh GPU CUDA)
+# 2. (Opsional) Training ulang model Radiomics Asymmetry ML
+python3 train_radiomics_ml.py
+
+# 3. (Opsional) Training 2D Multi-Window U-Net di GPU (hemat VRAM <1.5GB dengan FP16)
 python3 train_unet_aspects.py --target core --epochs 35 --batch-size 8
 
-# 3. Jalankan aplikasi GUI Auto-ASPECTS (dataset cache)
+# 4. Jalankan aplikasi GUI Auto-ASPECTS (dataset cache CPAISD)
 python3 auto_aspects_app.py
 ```
