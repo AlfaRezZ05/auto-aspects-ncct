@@ -5,9 +5,10 @@ scipy>=1.10.0
 matplotlib>=3.7.0
 Pillow>=10.0.0
 
-# Machine Learning (Radiomics Asymmetry)
+# Machine Learning (Radiomics Asymmetry & Explainable AI)
 scikit-learn>=1.3.0
 xgboost>=2.0.0
+shap>=0.44.0
 
 # Deep Learning (2D Multi-Window U-Net)
 torch>=2.1.0
